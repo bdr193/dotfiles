@@ -29,7 +29,7 @@ type -a pyenv > /dev/null && eval "$(pyenv init -)" && eval "$(pyenv virtualenv-
 # Rails and Ruby uses the local `bin` folder to store binstubs.
 # So instead of running `bin/rails` like the doc says, just run `rails`
 # Same for `./node_modules/.bin` and nodejs
-export PATH="./bin:./node_modules/.bin:${PATH}:/usr/local/sbin"
+export PATH="${PATH}:/usr/local/sbin"
 
 # Store your own aliases in the ~/.aliases file and load the here.
 [[ -f "$HOME/.aliases" ]] && source "$HOME/.aliases"
@@ -46,10 +46,10 @@ export PYTHONBREAKPOINT=ipdb.set_trace
 
 # pnpm
 export PNPM_HOME="/Users/rabi/Library/pnpm"
-export PATH="$PNPM_HOME:$PATH"
+[[ -d "$PNPM_HOME" ]] && export PATH="$PNPM_HOME:$PATH"
 # pnpm end
 # Added by Windsurf
-export PATH="/Users/rabi/.codeium/windsurf/bin:$PATH"
+[[ -d /Users/rabi/.codeium/windsurf/bin ]] && export PATH="/Users/rabi/.codeium/windsurf/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 # bun completions
